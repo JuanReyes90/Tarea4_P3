@@ -11,8 +11,8 @@ propia: un **Directorio de Contactos** con inicio de sesión y CRUD completo (Fl
 ## Enlaces
 | Entregable | Enlace |
 |---|---|
-| Tablero de historias de usuario (Jira / Azure DevOps) | _pegar enlace aquí_ |
-| Video demostrativo (YouTube) | _pegar enlace aquí_ |
+| Historias de usuario (Jira) | https://juanreyes90.atlassian.net/browse/T4P3-1 |
+| Video demostrativo (YouTube) | https://youtu.be/0EKKfIQV2s0 |
 | Reporte HTML | [`reports/reporte.html`](reports/reporte.html) |
 | Capturas de pantalla | [`reports/screenshots/`](reports/screenshots/) |
 
