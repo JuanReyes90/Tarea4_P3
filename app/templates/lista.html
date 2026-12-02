@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Contactos{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <div class="cabecera">
+    <h1>Contactos</h1>
+    <a id="btn-nuevo" class="boton" href="{{ url_for('crear') }}">+ Nuevo contacto</a>
+  </div>
+  <form id="form-buscar" method="get" class="buscador">
+    <input id="buscar" name="q" type="text" placeholder="Buscar por nombre" value="{{ q }}">
+    <button id="btn-buscar" type="submit">Buscar</button>
+  </form>
+  {% if error %}<div id="error-busqueda" class="alerta alerta-error">{{ error }}</div>{% endif %}
+  {% if contactos %}
+  <table id="tabla-contactos">
+    <thead><tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Acciones</th></tr></thead>
+    <tbody>
+    {% for c in contactos %}
+      <tr class="fila-contacto" data-id="{{ c.id }}">
+        <td class="col-nombre">{{ c.nombre }}</td>
+        <td class="col-telefono">{{ c.telefono }}</td>
+        <td class="col-email">{{ c.email }}</td>
+        <td>
+          <a class="btn-editar" href="{{ url_for('editar', cid=c.id) }}">Editar</a>
+          <a class="btn-eliminar peligro" href="{{ url_for('eliminar', cid=c.id) }}">Eliminar</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% elif not error %}
+    <p id="sin-resultados" class="vacio">No se encontraron contactos.</p>
+  {% endif %}
+</section>
+{% endblock %}

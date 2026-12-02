@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Directorio de Contactos{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="barra">
+    <span class="marca">📇 Directorio de Contactos</span>
+    {% if session.usuario %}
+      <span class="usuario">Usuario: <strong id="usuario-actual">{{ session.usuario }}</strong>
+        <a id="btn-logout" href="{{ url_for('logout') }}">Cerrar sesión</a></span>
+    {% endif %}
+  </header>
+  <main class="contenedor">
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% if mensajes %}
+        <div id="mensajes">
+        {% for cat, msg in mensajes %}
+          <div class="alerta alerta-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>

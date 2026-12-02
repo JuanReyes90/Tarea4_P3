@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Eliminar contacto{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h1>Eliminar contacto</h1>
+  <p id="confirmacion">¿Seguro que desea eliminar a <strong>{{ contacto.nombre }}</strong>?</p>
+  <form method="post" class="acciones">
+    <button id="btn-confirmar" name="confirmar" value="si" class="peligro" type="submit">Sí, eliminar</button>
+    <button id="btn-no" name="confirmar" value="no" type="submit">Cancelar</button>
+  </form>
+</section>
+{% endblock %}

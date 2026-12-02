@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h1 id="titulo-form">{{ titulo }}</h1>
+  <form id="form-contacto" method="post" novalidate>
+    <label for="nombre">Nombre</label>
+    <input id="nombre" name="nombre" type="text" value="{{ datos.nombre }}">
+    <label for="telefono">Teléfono (solo números)</label>
+    <input id="telefono" name="telefono" type="text" value="{{ datos.telefono }}">
+    <label for="email">Correo</label>
+    <input id="email" name="email" type="text" value="{{ datos.email }}">
+    <div class="acciones">
+      <button id="btn-guardar" type="submit">Guardar</button>
+      <a id="btn-cancelar" href="{{ url_for('listar') }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
